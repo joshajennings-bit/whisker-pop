@@ -1,6 +1,6 @@
 /* Whisker Pop offline support: always try the network first so updates arrive,
    fall back to the saved copy when there is no signal. */
-const CACHE='whiskerpop-v1';
+const CACHE='whiskerpop-v1-1';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 function save(req,res){if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(CACHE).then(c=>c.put(req,cp)).catch(()=>{})}return res}
